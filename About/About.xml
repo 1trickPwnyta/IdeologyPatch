@@ -36,7 +36,7 @@
 <size=18px><color=#5aa9d6>Miscellaneous</color></size>
   &#8226; Gauranlen tree-connected pawns will no longer ignore their needs for hours at a time while pruning the tree. It's not like the tree is the golden cube.
   &#8226; Dryads no longer wander further from their tree than the building radius warning (12 tiles -> 7.9 tiles). This makes it more intuitive to build a wall around the tree just outside the warning radius to keep the dryads safe from raiders.
-  &#8226; If your ideology has only one relic and you bring it with you to a new colony in the archonexus quest, it will not retrigger the "all relics collected" moost boost.
+  &#8226; If your ideology has only one relic and you bring it with you to a new colony in the archonexus quest, it will not retrigger the "all relics collected" mood boost.
   &#8226; Corpses that spawn near archonexus structures are forbidden by default.
   &#8226; Faction relationship levels start inside their natural range, so you won't get annoyed by early-game messages telling you that some rough outlander faction relation has soured out of nowhere.
   &#8226; Spikecore plates and floor slabs are now paintable.
