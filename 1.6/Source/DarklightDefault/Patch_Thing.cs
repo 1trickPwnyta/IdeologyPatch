@@ -1,9 +1,12 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using SpecialSauce.ModSettings;
+using SpecialSauce.Multipatch;
 using Verse;
 
 namespace IdeologyPatch.DarklightDefault
 {
+    [HarmonyPatch_Compatibility(SpecialMod_Multipatch_Ideology.PACKAGE_ID, Settings.DarklightDefault)]
     [HarmonyPatch(typeof(Thing))]
     [HarmonyPatch(nameof(Thing.SetFactionDirect))]
     public static class Patch_Thing_SetFactionDirect
@@ -14,6 +17,7 @@ namespace IdeologyPatch.DarklightDefault
         }
     }
 
+    [HarmonyPatch_Compatibility(SpecialMod_Multipatch_Ideology.PACKAGE_ID, Settings.DarklightDefault)]
     [HarmonyPatch(typeof(Thing))]
     [HarmonyPatch(nameof(Thing.SetFaction))]
     public static class Patch_Thing_SetFaction
@@ -28,7 +32,7 @@ namespace IdeologyPatch.DarklightDefault
     {
         public static void SetDarklight(Thing thing, Faction newFaction)
         {
-            if (IdeologyPatchSettings.DarklightDefault)
+            if (Settings.DarklightDefault.Enabled())
             {
                 CompGlower comp = thing.TryGetComp<CompGlower>();
                 if (comp != null && comp.Props.darklightToggle)

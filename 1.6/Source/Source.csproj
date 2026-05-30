@@ -39,6 +39,10 @@
       <HintPath>..\..\..\..\..\RimWorld\RimWorld Code 1.6\1.6.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="SpecialSauce">
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\SpecialSauce\1.6\Assemblies\SpecialSauce.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -57,34 +61,30 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Log.cs" />
     <Compile Include="LookChangeDesiredFix\LookChangeDesiredUtility.cs" />
     <Compile Include="LookChangeDesiredFix\Patch_Dialog_StylingStation.cs" />
     <Compile Include="SlavesArentQuestLodgers\Patch_QuestUtility.cs" />
     <Compile Include="DarklightDefault\Patch_Thing.cs" />
-    <Compile Include="Debug.cs" />
     <Compile Include="DisableHumanFoodPlantThought\Patch_PreceptComp_SelfTookMemoryThought.cs" />
     <Compile Include="FactionRelationAdjustment\FactionRelationUtility.cs" />
     <Compile Include="FactionRelationAdjustment\Patch_FactionUtility.cs" />
     <Compile Include="FactionRelationAdjustment\Patch_Game.cs" />
     <Compile Include="ForbidArchonexusCorpses\Patch_SymbolResolver_DesiccatedCorpses.cs" />
     <Compile Include="FungusPreferredDisablesDarkThought\Patch_ThoughtWorker_Dark.cs" />
-    <Compile Include="GameComponent_IdeologyPatch.cs" />
-    <Compile Include="IdeologyPatchMod.cs" />
+    <Compile Include="RitualCooldownMessage\GameComponent_RitualCooldownMessage.cs" />
+    <Compile Include="SpecialMod_Multipatch_Ideology.cs" />
     <Compile Include="DryadWanderRadius\Patch_JobGiver_WanderNearConnectedTree.cs" />
     <Compile Include="DisableHumanFoodPlantThought\Patch_PreceptComp_Thought.cs" />
-    <Compile Include="IdeologyPatchSettings.cs" />
+    <Compile Include="Settings.cs" />
     <Compile Include="LookChangeDesiredFix\Patch_PawnStyleItemChooser.cs" />
     <Compile Include="NegativeApparelDesire\Patch_JobGiver_OptimizeApparel.cs" />
-    <Compile Include="PatchOperationReplaceIf.cs" />
-    <Compile Include="PatchOperationRemoveIf.cs" />
-    <Compile Include="PatchOperationAddIf.cs" />
     <Compile Include="PrisonerConversionLetterJumpToPrisoner\Patch_InteractionWorker_ConvertIdeoAttempt_Interacted.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PruningTime\Patch_CompTreeConnection.cs" />
     <Compile Include="PruningTime\Patch_JobDriver_PruneGauranlenTre.cs" />
     <Compile Include="RelicsCollectedNotAgain\Patch_IdeoUtility.cs" />
     <Compile Include="ResearchMissingMemes\Patch_MainTabWindow_Research_ComputeUnlockedDefsThatHaveMissingMemes.cs" />
-    <Compile Include="RitualCooldownMessage\RitualCooldownUtility.cs" />
     <Compile Include="RoleChangeUseUntaken\Patch_RitualRoleAssignments_UpdateRoleChangeTargetRole.cs" />
     <Compile Include="SlavesCantRunWild\Patch_MentalBreakWorker_RunWild.cs" />
     <Compile Include="SlavesWearHumanLeather\CompatibilityPatch_AnomalyPatch_PatchUtility_JobGiver_OptimizeApparel.cs" />

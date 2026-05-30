@@ -1,5 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using SpecialSauce.ModSettings;
+using SpecialSauce.Multipatch;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -7,6 +9,7 @@ using Verse;
 
 namespace IdeologyPatch.SlavesWearHumanLeather
 {
+    [HarmonyPatch_Compatibility(SpecialMod_Multipatch_Ideology.PACKAGE_ID, Settings.SlavesWearHumanLeather)]
     [HarmonyPatch(typeof(JobGiver_OptimizeApparel))]
     [HarmonyPatch(nameof(JobGiver_OptimizeApparel.ApparelScoreRaw))]
     public static class Patch_JobGiver_OptimizeApparel
@@ -40,7 +43,7 @@ namespace IdeologyPatch.SlavesWearHumanLeather
     {
         public static float GetHumanLeatherApparelSadOffset(Pawn pawn, Apparel ap)
         {
-            if (IdeologyPatchSettings.SlavesWearHumanLeather && pawn.IsSlave && ap.def.apparel.slaveApparel)
+            if (Settings.SlavesWearHumanLeather.Enabled() && pawn.IsSlave && ap.def.apparel.slaveApparel)
             {
                 return 0f;
             }

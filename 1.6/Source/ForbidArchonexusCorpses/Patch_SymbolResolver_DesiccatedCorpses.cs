@@ -1,12 +1,15 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using RimWorld.BaseGen;
+using SpecialSauce.ModSettings;
+using SpecialSauce.Multipatch;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using Verse;
 
 namespace IdeologyPatch.ForbidArchonexusCorpses
 {
+    [HarmonyPatch_Compatibility(SpecialMod_Multipatch_Ideology.PACKAGE_ID, Settings.ForbidArchonexusCorpses)]
     [HarmonyPatch(typeof(SymbolResolver_DesiccatedCorpses))]
     [HarmonyPatch("SpawnCorpse")]
     public static class Patch_SymbolResolver_DesiccatedCorpses
@@ -31,7 +34,7 @@ namespace IdeologyPatch.ForbidArchonexusCorpses
     {
         public static void ForbidPawnCorpse(Pawn p, Map m)
         {
-            if (IdeologyPatchSettings.ForbidArchonexusCorpses && m.IsPlayerHome)
+            if (Settings.ForbidArchonexusCorpses.Enabled() && m.IsPlayerHome)
             {
                 p.Corpse.SetForbidden(true);
             }

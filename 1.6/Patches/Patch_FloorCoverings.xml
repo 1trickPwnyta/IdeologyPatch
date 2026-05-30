@@ -2,32 +2,35 @@
 <Patch>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[@Name="BuildingFloorCoveringBase"]/building/paintable</xpath>
-		<nomatch Class="IdeologyPatch.PatchOperationAddIf">
+		<nomatch Class="SpecialSauce.Patching.PatchOperationAddIfSettingEnabled">
 			<xpath>/Defs/ThingDef[@Name="BuildingFloorCoveringBase"]/building</xpath>
 			<value>
 				<paintable>true</paintable>
 			</value>
-			<setting>PaintableIdeoFloors</setting>
+			<modId>1trickpwnyta.ideologypatch</modId>
+			<settingKey>PaintableIdeoFloors</settingKey>
 		</nomatch>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName="RusticRug_Medium"]/building/paintable</xpath>
-		<nomatch Class="IdeologyPatch.PatchOperationAddIf">
+		<nomatch Class="SpecialSauce.Patching.PatchOperationAddIfSettingEnabled">
 			<xpath>/Defs/ThingDef[defName="RusticRug_Medium"]/building</xpath>
 			<value>
 				<paintable>false</paintable>
 			</value>
-			<setting>PaintableIdeoFloors</setting>
+			<modId>1trickpwnyta.ideologypatch</modId>
+			<settingKey>PaintableIdeoFloors</settingKey>
 		</nomatch>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName="RusticRug_Broad"]/building/paintable</xpath>
-		<nomatch Class="IdeologyPatch.PatchOperationAddIf">
+		<nomatch Class="SpecialSauce.Patching.PatchOperationAddIfSettingEnabled">
 			<xpath>/Defs/ThingDef[defName="RusticRug_Broad"]/building</xpath>
 			<value>
 				<paintable>false</paintable>
 			</value>
-			<setting>PaintableIdeoFloors</setting>
+			<modId>1trickpwnyta.ideologypatch</modId>
+			<settingKey>PaintableIdeoFloors</settingKey>
 		</nomatch>
 	</Operation>
 </Patch>

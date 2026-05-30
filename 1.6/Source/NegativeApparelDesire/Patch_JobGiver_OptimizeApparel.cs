@@ -1,5 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using SpecialSauce.ModSettings;
+using SpecialSauce.Multipatch;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -9,6 +11,7 @@ using Verse;
 
 namespace IdeologyPatch.NegativeApparelDesire
 {
+    [HarmonyPatch_Compatibility(SpecialMod_Multipatch_Ideology.PACKAGE_ID, Settings.NegativeApparelDesire)]
     [HarmonyPatch(typeof(JobGiver_OptimizeApparel))]
     [HarmonyPatch(nameof(JobGiver_OptimizeApparel.ApparelScoreRaw))]
     public static class Patch_JobGiver_OptimizeApparel
@@ -87,7 +90,7 @@ namespace IdeologyPatch.NegativeApparelDesire
     {
         public static bool Desires(this Pawn pawn, Apparel apparel)
         {
-            return IdeologyPatchSettings.NegativeApparelDesire && pawn.Ideo != null && pawn.Ideo.PreceptsListForReading.Where(p => p is Precept_Apparel).Select(p => (Precept_Apparel)p).Any(p => (p.TargetGender == Gender.None || p.TargetGender == pawn.gender) && p.apparelDef == apparel.def);
+            return Settings.NegativeApparelDesire.Enabled() && pawn.Ideo != null && pawn.Ideo.PreceptsListForReading.Where(p => p is Precept_Apparel).Select(p => (Precept_Apparel)p).Any(p => (p.TargetGender == Gender.None || p.TargetGender == pawn.gender) && p.apparelDef == apparel.def);
         }
 
         public static float AdjustedScoreOffset(Pawn pawn, Apparel apparel)

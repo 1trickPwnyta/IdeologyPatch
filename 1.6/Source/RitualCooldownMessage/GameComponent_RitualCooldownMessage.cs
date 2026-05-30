@@ -1,15 +1,20 @@
 ﻿using RimWorld;
+using SpecialSauce.ModSettings;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
 namespace IdeologyPatch.RitualCooldownMessage
 {
-    public static class RitualCooldownUtility
+    public class GameComponent_RitualCooldownMessage : GameComponent
     {
-        public static void ShowRitualCooldownMessageOnTick()
+        public GameComponent_RitualCooldownMessage(Game game)
         {
-            if (IdeologyPatchSettings.RitualCooldownMessage)
+        }
+
+        public override void GameComponentTick()
+        {
+            if (Settings.RitualCooldownMessage.Enabled())
             {
                 IEnumerable<Precept> precepts = Find.FactionManager.OfPlayer.ideos.AllIdeos.SelectMany(i => i.PreceptsListForReading.Where(p => p is Precept_Ritual));
                 foreach (Precept precept in precepts)

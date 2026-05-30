@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using SpecialSauce.ModSettings;
 using System.Linq;
 using UnityEngine;
 using Verse;
@@ -9,7 +10,7 @@ namespace IdeologyPatch.FactionRelationAdjustment
     {
         public static void AdjustFactionRelations()
         {
-            if (IdeologyPatchSettings.FactionRelationAdjustment)
+            if (Settings.FactionRelationAdjustment.Enabled())
             {
                 foreach (Faction faction in Find.FactionManager.AllFactions.Where(f => !f.IsPlayer))
                 {

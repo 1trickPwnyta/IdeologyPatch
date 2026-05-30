@@ -1,28 +1,32 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-	<Operation Class="IdeologyPatch.PatchOperationAddIf">
+	<Operation Class="SpecialSauce.Patching.PatchOperationAddIfSettingEnabled">
 		<xpath>/Defs/PreceptDef[defName="Nudity_Female_UncoveredGroinDisapproved"]</xpath>
 		<value>
 			<defaultSelectionWeight>1</defaultSelectionWeight>
 		</value>
-		<setting>FemaleNudity</setting>
+		<modId>1trickpwnyta.ideologypatch</modId>
+		<settingKey>FemaleNudity</settingKey>
 	</Operation>
-	<Operation Class="IdeologyPatch.PatchOperationRemoveIf">
+	<Operation Class="SpecialSauce.Patching.PatchOperationRemoveIfSettingEnabled">
 		<xpath>/Defs/PreceptDef[defName="Nudity_Female_UncoveredGroinOrChestDisapproved"]/defaultSelectionWeight</xpath>
-		<setting>FemaleNudity</setting>
+		<modId>1trickpwnyta.ideologypatch</modId>
+		<settingKey>FemaleNudity</settingKey>
 	</Operation>
-	<Operation Class="IdeologyPatch.PatchOperationReplaceIf">
+	<Operation Class="SpecialSauce.Patching.PatchOperationReplaceIfSettingEnabled">
 		<xpath>/Defs/PreceptDef[defName="Nudity_Male_CoveringAnythingButGroinDisapproved"]/label</xpath>
 		<value>
 			<label>pants only</label>
 		</value>
-		<setting>PantsOnly</setting>
+		<modId>1trickpwnyta.ideologypatch</modId>
+		<settingKey>PantsOnly</settingKey>
 	</Operation>
-	<Operation Class="IdeologyPatch.PatchOperationReplaceIf">
+	<Operation Class="SpecialSauce.Patching.PatchOperationReplaceIfSettingEnabled">
 		<xpath>/Defs/PreceptDef[defName="Nudity_Female_CoveringAnythingButGroinDisapproved"]/label</xpath>
 		<value>
 			<label>pants only</label>
 		</value>
-		<setting>PantsOnly</setting>
+		<modId>1trickpwnyta.ideologypatch</modId>
+		<settingKey>PantsOnly</settingKey>
 	</Operation>
 </Patch>

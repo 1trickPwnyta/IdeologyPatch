@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-	<Operation Class="IdeologyPatch.PatchOperationRemoveIf">
+	<Operation Class="SpecialSauce.Patching.PatchOperationRemoveIfSettingEnabled">
 		<xpath>/Defs/PreceptDef[defName="Lovin_SpouseOnly_Strict"]/defaultSelectionWeight</xpath>
-		<setting>PremaritalSex</setting>
+		<modId>1trickpwnyta.ideologypatch</modId>
+		<settingKey>PremaritalSex</settingKey>
 	</Operation>
-	<Operation Class="IdeologyPatch.PatchOperationRemoveIf">
+	<Operation Class="SpecialSauce.Patching.PatchOperationRemoveIfSettingEnabled">
 		<xpath>/Defs/PreceptDef[defName="Lovin_SpouseOnly_Moderate"]/defaultSelectionWeight</xpath>
-		<setting>PremaritalSex</setting>
+		<modId>1trickpwnyta.ideologypatch</modId>
+		<settingKey>PremaritalSex</settingKey>
 	</Operation>
-	<Operation Class="IdeologyPatch.PatchOperationRemoveIf">
+	<Operation Class="SpecialSauce.Patching.PatchOperationRemoveIfSettingEnabled">
 		<xpath>/Defs/PreceptDef[defName="Lovin_SpouseOnly_Mild"]/defaultSelectionWeight</xpath>
-		<setting>PremaritalSex</setting>
+		<modId>1trickpwnyta.ideologypatch</modId>
+		<settingKey>PremaritalSex</settingKey>
 	</Operation>
 </Patch>
