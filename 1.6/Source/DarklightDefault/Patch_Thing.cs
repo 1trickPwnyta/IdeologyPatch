@@ -28,12 +28,12 @@ namespace IdeologyPatch.DarklightDefault
     {
         public static void SetDarklight(Thing thing, Faction newFaction)
         {
-            if (IdeologyPatchSettings.DarklightDefault)
+            if (IdeologyPatchSettings.DarklightDefault && newFaction != null && newFaction.IsPlayer)
             {
                 CompGlower comp = thing.TryGetComp<CompGlower>();
                 if (comp != null && comp.Props.darklightToggle)
                 {
-                    if (comp.parent.Faction == null && newFaction.IsPlayer && newFaction.ideos?.PrimaryIdeo?.HasPrecept(DefDatabase<PreceptDef>.GetNamed("Darklight_Preferred")) == true)
+                    if (comp.parent.Faction == null && newFaction.ideos?.PrimaryIdeo?.HasPrecept(DefDatabase<PreceptDef>.GetNamed("Darklight_Preferred")) == true)
                     {
                         comp.GlowColor = new ColorInt(DarklightUtility.DefaultDarklight);
                     }
