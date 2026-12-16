@@ -75,6 +75,11 @@ ________________________________________________
 	<url>https://github.com/1trickPwnyta/IdeologyPatch</url>
 	<modDependencies>
 		<li>
+			<packageId>ludeon.rimworld.ideology</packageId>
+			<displayName>Ideology</displayName>
+			<steamWorkshopUrl>steam://store/1392840</steamWorkshopUrl>
+		</li>
+		<li>
 			<packageId>brrainz.harmony</packageId>
 			<displayName>Harmony</displayName>
 			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
