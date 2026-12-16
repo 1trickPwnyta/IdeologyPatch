@@ -1,32 +1,34 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Verse;
 
 namespace IdeologyPatch
 {
     public class IdeologyPatchSettings : ModSettings
     {
-        public static bool DisableHumanFoodPlantThought = true;
-        public static bool DryadWanderRadius = true;
-        public static bool PrisonerConversionLetterJumpToPrisoner = true;
+        // Optional gameplay changes and convenience features are opt-in.
+        // Keep the field defaults and Scribe defaults in sync.
+        public static bool DisableHumanFoodPlantThought = false;
+        public static bool DryadWanderRadius = false;
+        public static bool PrisonerConversionLetterJumpToPrisoner = false;
         public static bool PruningTime = true;
-        public static bool ResearchMissingMemes = true;
-        public static bool RoleChangeUseUntaken = true;
-        public static bool BloodfeedingCorpsesDontCare = true;
-        public static bool PremaritalSex = true;
-        public static bool FemaleNudity = true;
+        public static bool ResearchMissingMemes = false;
+        public static bool RoleChangeUseUntaken = false;
+        public static bool BloodfeedingCorpsesDontCare = false;
+        public static bool PremaritalSex = false;
+        public static bool FemaleNudity = false;
         public static bool PantsOnly = true;
-        public static bool FungusPreferredDisablesDarkThought = true;
-        public static bool DarklightDefault = true;
-        public static bool RitualCooldownMessage = true;
-        public static bool LookChangeDesiredFix = true;
-        public static bool NegativeApparelDesire = true;
+        public static bool FungusPreferredDisablesDarkThought = false;
+        public static bool DarklightDefault = false;
+        public static bool RitualCooldownMessage = false;
+        public static bool LookChangeDesiredFix = false;
+        public static bool NegativeApparelDesire = false;
         public static bool RelicsCollectedNotAgain = true;
-        public static bool ForbidArchonexusCorpses = true;
-        public static bool FactionRelationAdjustment = true;
+        public static bool ForbidArchonexusCorpses = false;
+        public static bool FactionRelationAdjustment = false;
         public static bool SlavesArentQuestLodgers = true;
-        public static bool PaintableIdeoFloors = true;
-        public static bool SlavesWearHumanLeather = true;
-        public static bool SlavesCantRunWild = true;
+        public static bool PaintableIdeoFloors = false;
+        public static bool SlavesWearHumanLeather = false;
+        public static bool SlavesCantRunWild = false;
 
         private static Vector2 scrollPosition;
         private static float y;
@@ -95,28 +97,28 @@ namespace IdeologyPatch
 
         public override void ExposeData()
         {
-            Scribe_Values.Look(ref DisableHumanFoodPlantThought, "DisableHumanFoodPlantThought", true);
-            Scribe_Values.Look(ref DryadWanderRadius, "DryadWanderRadius", true);
-            Scribe_Values.Look(ref PrisonerConversionLetterJumpToPrisoner, "PrisonerConversionLetterJumpToPrisoner", true);
+            Scribe_Values.Look(ref DisableHumanFoodPlantThought, "DisableHumanFoodPlantThought", false);
+            Scribe_Values.Look(ref DryadWanderRadius, "DryadWanderRadius", false);
+            Scribe_Values.Look(ref PrisonerConversionLetterJumpToPrisoner, "PrisonerConversionLetterJumpToPrisoner", false);
             Scribe_Values.Look(ref PruningTime, "PruningTime", true);
-            Scribe_Values.Look(ref ResearchMissingMemes, "ResearchMissingMemes", true);
-            Scribe_Values.Look(ref RoleChangeUseUntaken, "RoleChangeUseUntaken", true);
-            Scribe_Values.Look(ref BloodfeedingCorpsesDontCare, "BloodfeedingCorpsesDontCare", true);
-            Scribe_Values.Look(ref PremaritalSex, "PremaritalSex", true);
-            Scribe_Values.Look(ref FemaleNudity, "FemaleNudity", true);
+            Scribe_Values.Look(ref ResearchMissingMemes, "ResearchMissingMemes", false);
+            Scribe_Values.Look(ref RoleChangeUseUntaken, "RoleChangeUseUntaken", false);
+            Scribe_Values.Look(ref BloodfeedingCorpsesDontCare, "BloodfeedingCorpsesDontCare", false);
+            Scribe_Values.Look(ref PremaritalSex, "PremaritalSex", false);
+            Scribe_Values.Look(ref FemaleNudity, "FemaleNudity", false);
             Scribe_Values.Look(ref PantsOnly, "PantsOnly", true);
-            Scribe_Values.Look(ref FungusPreferredDisablesDarkThought, "FungusPreferredDisablesDarkThought", true);
-            Scribe_Values.Look(ref DarklightDefault, "DarklightDefault", true);
-            Scribe_Values.Look(ref RitualCooldownMessage, "RitualCooldownMessage", true);
-            Scribe_Values.Look(ref LookChangeDesiredFix, "LookChangeDesiredFix", true);
-            Scribe_Values.Look(ref NegativeApparelDesire, "NegativeApparelDesire", true);
+            Scribe_Values.Look(ref FungusPreferredDisablesDarkThought, "FungusPreferredDisablesDarkThought", false);
+            Scribe_Values.Look(ref DarklightDefault, "DarklightDefault", false);
+            Scribe_Values.Look(ref RitualCooldownMessage, "RitualCooldownMessage", false);
+            Scribe_Values.Look(ref LookChangeDesiredFix, "LookChangeDesiredFix", false);
+            Scribe_Values.Look(ref NegativeApparelDesire, "NegativeApparelDesire", false);
             Scribe_Values.Look(ref RelicsCollectedNotAgain, "RelicsCollectedNotAgain", true);
-            Scribe_Values.Look(ref ForbidArchonexusCorpses, "ForbidArchonexusCorpses", true);
-            Scribe_Values.Look(ref FactionRelationAdjustment, "FactionRelationAdjustment", true);
+            Scribe_Values.Look(ref ForbidArchonexusCorpses, "ForbidArchonexusCorpses", false);
+            Scribe_Values.Look(ref FactionRelationAdjustment, "FactionRelationAdjustment", false);
             Scribe_Values.Look(ref SlavesArentQuestLodgers, "SlavesArentQuestLodgers", true);
-            Scribe_Values.Look(ref PaintableIdeoFloors, "PaintableIdeoFloors", true);
-            Scribe_Values.Look(ref SlavesWearHumanLeather, "SlavesWearHumanLeather", true);
-            Scribe_Values.Look(ref SlavesCantRunWild, "SlavesCantRunWild", true);
+            Scribe_Values.Look(ref PaintableIdeoFloors, "PaintableIdeoFloors", false);
+            Scribe_Values.Look(ref SlavesWearHumanLeather, "SlavesWearHumanLeather", false);
+            Scribe_Values.Look(ref SlavesCantRunWild, "SlavesCantRunWild", false);
         }
     }
 }
