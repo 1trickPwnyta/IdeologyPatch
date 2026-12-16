@@ -35,31 +35,42 @@ namespace IdeologyPatch.LookChangeDesiredFix
                     return true;
             }
 
-            // An unrelated style check can run while the styling window is open.
-            // Only reuse results when they belong to the pawn being evaluated.
             bool isTattoo = category == typeof(TattooDef);
-            HashSet<StyleItemDef> allowed;
-            if (allowCache)
+            if (!allowCache)
             {
-                if (cachedPawn != pawn)
+                // Pawn generation asks about each style individually. An allowed
+                // candidate needs no search. For a rejected candidate we only need
+                // to know whether any alternative exists, to preserve the fallback.
+                if ((!isTattoo || ((TattooDef)style).tattooType == tattooType.Value) &&
+                    AllowedByGenesAndIdeo(pawn, style))
                 {
-                    ClearCache();
-                    cachedPawn = pawn;
+                    return true;
                 }
 
-                bool found = isTattoo
-                    ? allowedTattoos.TryGetValue(tattooType.Value, out allowed)
-                    : allowedStyles.TryGetValue(category, out allowed);
-                if (found)
-                    return allowed.Count == 0 || allowed.Contains(style);
+                foreach (StyleItemDef candidate in candidates)
+                {
+                    if (AllowedByGenesAndIdeo(pawn, candidate))
+                        return false;
+                }
+
+                return true;
             }
 
-            allowed = candidates.Where(item =>
-                pawn.genes.StyleItemAllowed(item) &&
-                pawn.Ideo.style.GetFrequency(item) > StyleItemFrequency.Never).ToHashSet();
-
-            if (allowCache)
+            // An unrelated style check can run while the styling window is open.
+            // Only reuse results when they belong to the pawn being evaluated.
+            if (cachedPawn != pawn)
             {
+                ClearCache();
+                cachedPawn = pawn;
+            }
+
+            HashSet<StyleItemDef> allowed;
+            bool found = isTattoo
+                ? allowedTattoos.TryGetValue(tattooType.Value, out allowed)
+                : allowedStyles.TryGetValue(category, out allowed);
+            if (!found)
+            {
+                allowed = candidates.Where(item => AllowedByGenesAndIdeo(pawn, item)).ToHashSet();
                 if (isTattoo)
                     allowedTattoos[tattooType.Value] = allowed;
                 else
@@ -67,6 +78,12 @@ namespace IdeologyPatch.LookChangeDesiredFix
             }
 
             return allowed.Count == 0 || allowed.Contains(style);
+        }
+
+        private static bool AllowedByGenesAndIdeo(Pawn pawn, StyleItemDef item)
+        {
+            return pawn.genes.StyleItemAllowed(item) &&
+                pawn.Ideo.style.GetFrequency(item) > StyleItemFrequency.Never;
         }
 
         public static void ClearCache()

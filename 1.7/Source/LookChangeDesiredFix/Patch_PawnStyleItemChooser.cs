@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -10,6 +10,11 @@ namespace IdeologyPatch.LookChangeDesiredFix
     {
         public static void Postfix(Pawn pawn, StyleItemDef styleItemDef, TattooType? tattooType, ref bool __result)
         {
+            // This postfix can only reject a style. A style the game already
+            // rejected cannot benefit from another eligibility check.
+            if (!__result)
+                return;
+
             // Compatibility patch for HAR
             if (pawn.def.GetType().Name == "ThingDef_AlienRace")
             {
